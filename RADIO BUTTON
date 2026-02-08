@@ -1,0 +1,61 @@
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+class EmojiRadioDemo extends JFrame implements ActionListener {
+
+    JRadioButton r1, r2, r3, r4;
+    ButtonGroup bg;
+    JLabel emojiLabel;
+
+    EmojiRadioDemo() {
+        setSize(500, 300);
+        setTitle("Emoji Selector");
+        setLayout(new FlowLayout());
+
+        r1 = new JRadioButton("Alex");
+        r2 = new JRadioButton("Priya");
+        r3 = new JRadioButton("Rahul");
+        r4 = new JRadioButton("Ananya");
+
+        bg = new ButtonGroup();
+        bg.add(r1);
+        bg.add(r2);
+        bg.add(r3);
+        bg.add(r4);
+
+        // EMPTY label (no emoji initially)
+        emojiLabel = new JLabel("");
+        emojiLabel.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 50));
+
+        add(r1);
+        add(r2);
+        add(r3);
+        add(r4);
+        add(emojiLabel);
+
+        r1.addActionListener(this);
+        r2.addActionListener(this);
+        r3.addActionListener(this);
+        r4.addActionListener(this);
+
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        if (r1.isSelected()) {
+            emojiLabel.setText("🧑‍💻");
+        } else if (r2.isSelected()) {
+            emojiLabel.setText("👩‍🎓");
+        } else if (r3.isSelected()) {
+            emojiLabel.setText("🏏");
+        } else if (r4.isSelected()) {
+            emojiLabel.setText("🎨");
+        }
+    }
+
+    public static void main(String[] args) {
+        new EmojiRadioDemo();
+    }
+}
